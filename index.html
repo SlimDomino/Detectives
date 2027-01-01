@@ -79,6 +79,20 @@ a:focus-visible,button:focus-visible,.redact:focus-visible{outline:3px solid var
 .legend span{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:700 15px "Barlow Condensed",sans-serif;display:grid;place-items:center}
 .legend li.home span{background:var(--gold);color:#0b1a36}
 /* personnel */
+.crew{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.crewcard{scroll-snap-align:start;background:var(--paper);color:var(--paperink);border-radius:4px 14px 4px 4px;padding:18px;display:flex;flex-direction:column;box-shadow:0 10px 0 -4px #d6c9a6,0 14px 24px rgba(0,0,0,.35)}
+.crewcard h3{color:#1a1610;font-size:28px;margin:14px 0 2px}
+.crewcard .crole{font-weight:600;color:#1f3a6b;margin:0 0 8px;font-size:15px}
+.crewcard p{margin:0 0 14px}
+.cmug{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#2b2b2f;border:6px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cmug img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmug .scale{position:absolute;inset:0;background:repeating-linear-gradient(#2b2b2f 0 23px,#55555c 23px 24px)}
+.cmug svg{position:absolute;inset:auto 0 0 0;width:100%;height:82%}
+.cmug .plate{position:absolute;left:10%;right:10%;bottom:8%;background:#111;color:#fff;font:15px "Special Elite",monospace;text-align:center;padding:6px 4px;border:1px solid #888}
+.cbtn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:#1f3a6b;color:#fff;font:700 17px "Barlow Condensed",sans-serif;text-decoration:none}
+.cbtn:hover{background:#2c4f8c}
+.cbtn[aria-disabled=true]{background:#b9ad8c;color:#4a4232}
+
 .personnel{background:var(--navy)}
 .files{display:grid;gap:22px}
 .dossier{background:var(--paper);color:var(--paperink);border-radius:4px 14px 4px 4px;padding:clamp(18px,3vw,32px);position:relative;box-shadow:0 10px 0 -4px #d6c9a6,0 14px 24px rgba(0,0,0,.35)}
@@ -329,164 +343,30 @@ footer p{margin:4px 0}
 <section class="band personnel" id="personnel">
   <div class="wrap">
     <h2>Personnel files</h2>
-    <p class="lead">One dossier per detective. Black bars hide what the squad hasn't uncovered yet: hover over one, or tap it, to read it.</p>
+    <p class="lead">The squad on file. Open a file for the full character record and backstory.</p>
 
-    <div class="files">
-      <article class="dossier" aria-labelledby="stax-name">
-        <span class="tab">File 001</span>
-        <span class="stamp">Active</span>
-        <div class="dgrid">
-          <div>
-            <div class="mug">
-              <img src="stax.jpg" alt="Stax Calhoun on a Five Points street, long hair tied back, black shirt and a leather messenger bag" style="object-position:50% 12%">
-              <div class="plate">CALHOUN · 001</div>
-            </div>
-            <figure class="surv">
-              <div><img src="stax-show.jpg" alt="Surveillance still of Stax at a live metal show in a dive bar, in a sleeveless black shirt with both tattoo sleeves showing" loading="lazy"><span class="t"><b>● REC</b>CAM 04</span></div>
-              <figcaption>Surveillance still: subject at a live show</figcaption>
-            </figure>
-          </div>
-          <div>
-            <h3 id="stax-name">Stax Calhoun</h3>
-            <div class="vitals"><span>Detective 8</span><span>Archives Division</span><span>Sigil Specialist</span></div>
-            <dl class="facts">
-              <div><dt>Player</dt><dd>Slim</dd></div>
-              <div><dt>Pronouns</dt><dd>He/him</dd></div>
-              <div><dt>Badge no.</dt><dd>Not yet assigned</dd></div>
-              <div><dt>Residence</dt><dd>Five Points</dd></div>
-              <div><dt>Day job</dt><dd>Library bindery</dd></div>
-              <div><dt>Languages</dt><dd>English, Mexican Spanish; some Gnomish, Portuguese, Russian</dd></div>
-            </dl>
-            <div class="stats" aria-label="Ability scores">
-              <div><b>INT</b><span>19</span><small>+4</small></div>
-              <div><b>WIS</b><span>19</span><small>+4</small></div>
-              <div><b>CON</b><span>15</span><small>+2</small></div>
-              <div><b>CHA</b><span>15</span><small>+2</small></div>
-              <div><b>DEX</b><span>15</span><small>+2</small></div>
-              <div><b>STR</b><span>10</span><small>+0</small></div>
-            </div>
-            <dl class="facts">
-              <div><dt>Hit points</dt><dd>80</dd></div>
-              <div><dt>Armor class</dt><dd>14</dd></div>
-              <div><dt>Initiative</dt><dd>+6</dd></div>
-              <div><dt>Passive Perception</dt><dd>29</dd></div>
-              <div><dt>Mana</dt><dd>44</dd></div>
-              <div><dt>Marks held</dt><dd>Up to 7</dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <h4>Known abilities</h4>
-        <ul>
-          <li><b>Sigil work:</b> reads a magical mark, lifts it off like a sticker, then stores it, wears it or throws it.</li>
-          <li><b>Field Taxonomy:</b> double proficiency in Arcana and History.</li>
-          <li><b>Signature Study:</b> can tell a mark-maker by their “handwriting.”</li>
-          <li><b>Crowd Resonance:</b> draws mana from the energy of a live show, up to 50% over his maximum for a while.</li>
-          <li><b>Spellcasting:</b> casts the spells inked on his sleeves, paying mana as he casts.</li>
-          <li><b>Training:</b> taught by <span class="redact" tabindex="0">Augusta “Gus” Prell</span> in a rare tattoo discipline called the <span class="redact" tabindex="0">Quiet Stitch</span>.</li>
-        </ul>
-
-        <div class="marks">
-          <figure>
-            <img src="stax-tattoos.jpg" alt="Stax's two tattoo sleeves: a black hexagon pattern on the left arm, koi and cherry blossoms blending into traditional sailor tattoos on the right" loading="lazy">
-            <figcaption>Exhibit: identifying marks, both arms</figcaption>
-          </figure>
-          <div>
-            <h4 style="margin-top:0">Identifying marks</h4>
-            <ul>
-              <li><b>Left arm:</b> black-work hexagons, some empty, some holding symbols, shoulder to almost the elbow.</li>
-              <li><b>Right arm:</b> Japanese-style koi and cherry blossoms blending into Sailor Jerry style traditional work, down to the inner elbow.</li>
-              <li><b>Chest and back:</b> kept clear for marks he picks up in the field.</li>
-            </ul>
-            <h4>Carries</h4>
-            <ul>
-              <li>Brass knuckles, nearly always</li>
-              <li>Taser and an expandable baton</li>
-              <li>A small revolver, rarely</li>
-              <li>Black leather motorcycle jacket</li>
-            </ul>
-          </div>
-        </div>
+    <div class="crew">
+      <article class="crewcard">
+        <a class="cmug" href="stax.html"><img src="stax.jpg" alt="Stax Calhoun" style="object-position:50% 12%"><span class="plate">CALHOUN · 001</span></a>
+        <h3>Stax Calhoun</h3>
+        <p class="crole">Detective 8 · Sigil Specialist · played by Slim</p>
+        <p>A Five Points bartender and freelance researcher who reads magical marks by feel and peels them off like stickers. Trained in the Quiet Stitch, with spells inked down both arms.</p>
+        <a class="cbtn" href="stax.html">Open file</a>
       </article>
-
-      <article class="dossier" aria-labelledby="stabler-name">
-        <span class="tab">File 002</span>
-        <span class="stamp">Active</span>
-        <div class="dgrid">
-          <div>
-            <div class="mug">
-              <img src="stabler.jpg" alt="Painted portrait of Det. Elliot Stabler in aviator sunglasses, a trench coat over a tactical vest, with his gold shield" style="object-position:50% 15%">
-              <div class="plate">STABLER · 002</div>
-            </div>
-          </div>
-          <div>
-            <h3 id="stabler-name">Det. Elliot Stabler</h3>
-            <div class="vitals"><span>Inquisitor 8</span><span>Special Victims Unit</span><span>Veteran detective</span></div>
-            <dl class="facts">
-              <div><dt>Player</dt><dd>Joey</dd></div>
-              <div><dt>Species</dt><dd>Variant human</dd></div>
-              <div><dt>Alignment</dt><dd>Lawful neutral, good instincts</dd></div>
-              <div><dt>Badge</dt><dd>Gold detective shield</dd></div>
-              <div><dt>Signature feat</dt><dd>Sentinel</dd></div>
-            </dl>
-            <div class="stats" aria-label="Ability scores">
-              <div><b>STR</b><span>15</span><small>+2</small></div>
-              <div><b>DEX</b><span>10</span><small>+0</small></div>
-              <div><b>CON</b><span>14</span><small>+2</small></div>
-              <div><b>INT</b><span>20</span><small>+5</small></div>
-              <div><b>WIS</b><span>12</span><small>+1</small></div>
-              <div><b>CHA</b><span>8</span><small>&minus;1</small></div>
-            </div>
-            <dl class="facts">
-              <div><dt>Hit points</dt><dd>59</dd></div>
-              <div><dt>Armor class</dt><dd>20 (25 with Forewarned)</dd></div>
-              <div><dt>Initiative</dt><dd>+5</dd></div>
-              <div><dt>Passive Perception</dt><dd>22</dd></div>
-              <div><dt>Passive Investigation</dt><dd>26</dd></div>
-              <div><dt>Deduction points</dt><dd>5 (DC 16)</dd></div>
-            </dl>
-          </div>
-        </div>
-        <p class="typed" style="margin:18px 0 0">“Nobody walks out of this room until I’m done talking.”</p>
-        <div class="marks" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-          <div>
-            <h4 style="margin-top:0">Known abilities</h4>
-            <ul>
-              <li><b>Canvassing the Scene:</b> a minute studying a scene or suspect gives advantage on Insight, Investigation and Perception against them.</li>
-              <li><b>Analytical Strike:</b> reads a target's tell for +5 to hit and damage and 3d6 extra.</li>
-              <li><b>The Takedown:</b> a pressure-point hit that can stun (DC 16 CON).</li>
-              <li><b>Forewarned:</b> raises his AC to 25 as a reaction to cover a partner.</li>
-              <li><b>Cold Logic and Lie Detector:</b> adds INT to initiative and senses, and his passive Insight flags spoken lies.</li>
-            </ul>
-          </div>
-          <div>
-            <h4 style="margin-top:0">Carries</h4>
-            <ul>
-              <li>Heavy nightstick (+1 warhammer)</li>
-              <li>Hand crossbow, handcuffs and zip ties</li>
-              <li>Concealed plate vest under a trench coat, and a riot shield</li>
-              <li>Flashlight and lockpicks</li>
-              <li>The Tri-Fold Ledger of Precinct 9, a magic notebook that shows only the case he opens it to</li>
-            </ul>
-          </div>
-        </div>
+      <article class="crewcard">
+        <a class="cmug" href="stabler.html"><img src="stabler.jpg" alt="Det. Elliot Stabler" style="object-position:50% 15%"><span class="plate">STABLER · 002</span></a>
+        <h3>Det. Elliot Stabler</h3>
+        <p class="crole">Inquisitor 8 · Special Victims Unit · played by Joey</p>
+        <p>A veteran detective who takes every case personally and won't clock out until victims get justice. Relentless in the interrogation room, and hard to get past in a doorway.</p>
+        <a class="cbtn" href="stabler.html">Open file</a>
       </article>
-
-      <div class="pending" style="grid-template-columns:minmax(0,520px)">
-        <article class="dossier">
-          <span class="tab">File 003</span>
-          <span class="stamp" style="color:#8a6a1e;border-color:#8a6a1e">Pending</span>
-          <div class="mug"><div class="scale"></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="72" r="38" fill="#121216"/><path d="M28 200c4-58 36-82 72-82s68 24 72 82z" fill="#121216"/></svg><div class="plate">003</div></div>
-          <h3>Courtney's character</h3>
-          <dl class="facts">
-            <div><dt>Player</dt><dd>Courtney</dd></div>
-            <div><dt>Division</dt><dd><span class="bar-x" style="width:7em"></span></dd></div>
-            <div><dt>Badge no.</dt><dd><span class="bar-x" style="width:4em"></span></dd></div>
-            <div><dt>Abilities</dt><dd><span class="bar-x" style="width:9em"></span></dd></div>
-          </dl>
-          <p class="typed">File to be filled in. Name, photo, stats and gear go here.</p>
-        </article>
-      </div>
+      <article class="crewcard">
+        <div class="cmug"><div class="scale"></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="72" r="38" fill="#121216"/><path d="M28 200c4-58 36-82 72-82s68 24 72 82z" fill="#121216"/></svg><span class="plate">003</span></div>
+        <h3>Courtney's character</h3>
+        <p class="crole">Played by Courtney</p>
+        <p>File pending. Name, picture and a short description go here once the character is ready.</p>
+        <span class="cbtn" aria-disabled="true">File pending</span>
+      </article>
     </div>
   </div>
 </section>
