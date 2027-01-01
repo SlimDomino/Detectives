@@ -36,12 +36,12 @@ nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--gold2)}
 a:focus-visible,button:focus-visible,.redact:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 
 /* title band */
-.hero{position:relative;background:linear-gradient(#081428,#14305e 75%,#1b3a6e);overflow:hidden;padding-block:clamp(22px,3vw,40px) 0}
-.hero .wrap{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);position:relative;z-index:1;padding-bottom:clamp(54px,7vw,90px)}
+.hero{position:relative;background:linear-gradient(#050b18,#0b1a36 45%,#1c2f55 78%,#4a3b3a);overflow:hidden;padding-block:clamp(22px,3vw,40px) 0}
+.hero .wrap{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);position:relative;z-index:1;padding-bottom:clamp(170px,24vw,330px)}
 .hero .badge{width:clamp(96px,16vw,200px);flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
 .hero h1{white-space:nowrap;font-size:clamp(22px,5.4vw,60px);margin:0}
 .hero p.motto{font:600 clamp(16px,2vw,22px) "Barlow Condensed",sans-serif;color:var(--gold2);margin:6px 0 0}
-.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(60px,9vw,110px)}
+.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(190px,27vw,360px)}
 .recap{grid-column:1/-1;border-top-color:var(--red);position:relative}
 .recap .big{margin:0 0 6px}
 #countdown{color:#6b604a;font-weight:600}
@@ -154,12 +154,16 @@ footer p{margin:4px 0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset="1" stop-color="#b68a35"/></linearGradient>
-    <linearGradient id="gw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7428"/><stop offset=".6" stop-color="#e9c977"/><stop offset="1" stop-color="#c79c45"/></linearGradient>
-    <g id="badge">
-      <!-- wrapper twists -->
-      <path d="M150 150 L18 62 Q34 104 8 122 Q36 140 4 160 Q36 178 8 198 Q34 216 18 238 Z" fill="url(#gw)" stroke="#6e5019" stroke-width="3"/>
-      <path d="M450 150 L582 62 Q566 104 592 122 Q564 140 596 160 Q564 178 592 198 Q566 216 582 238 Z" fill="url(#gw)" stroke="#6e5019" stroke-width="3"/>
-      <path d="M132 150 l38 -26 v52 Z M468 150 l-38 -26 v52 Z" fill="#8a6522"/>
+        <g id="badge">
+      <!-- crossed candy canes behind the badge -->
+      <defs><g id="cane">
+        <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#5a1418" stroke-width="30" stroke-linecap="round"/>
+        <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#fbf6ee" stroke-width="24" stroke-linecap="round"/>
+        <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#c8343f" stroke-width="24" stroke-dasharray="13 15"/>
+        <path d="M-6 128 V-96 A28 28 0 0 0 -62 -96" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+      </g></defs>
+      <use href="#cane" transform="translate(300 160) rotate(-38)"/>
+      <use href="#cane" transform="translate(300 160) scale(-1 1) rotate(-38)"/>
       <!-- star badge -->
       <g transform="translate(300 150)">
         <polygon points="0,-140 31,-63 113,-81 69,-11 132,43 50,58 46,140 0,82 -46,140 -50,58 -132,43 -69,-11 -113,-81 -31,-63" fill="url(#g)" stroke="#6e5019" stroke-width="4" stroke-linejoin="round"/>
@@ -193,19 +197,13 @@ footer p{margin:4px 0}
 
 <section class="band hero" id="top">
   <div class="wrap">
-    <svg class="badge" viewBox="0 0 600 300" role="img" aria-label="Police badge: a gold star badge wrapped like a piece of candy"><use href="#badge"/></svg>
+    <svg class="badge" viewBox="0 0 600 300" role="img" aria-label="Police badge: a gold star badge over two crossed candy canes"><use href="#badge"/></svg>
     <div>
       <h1>Metro City Police Department</h1>
       <p class="motto">To protect and serve the Verse</p>
     </div>
   </div>
-  <svg class="skyline" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#0b1a33" d="M0 190V120h40v-30h30v40h25V70h40v50h20V100h35v-60h12v-22h6v22h12v60h30v30h40V80h50v40h25V55h18V30h8v25h18v65h30v-40h45v50h30V60h40v-30h20v30h20v80h30V95h50v35h25V75h40v55h30V45h15V20h6v25h15v85h35v-45h45v45h30V90h40v40h40v60z"/>
-    <path fill="#081428" d="M0 190v-40h60v-20h50v30h40v-45h55v55h45v-30h60v40h40v-60h50v60h50v-25h45v35h60v-50h55v50h40v-30h50v40h55v-55h45v45h50v-20h60v30h40v-40h55v50h45v30z"/>
-    <g fill="#d9b25b" opacity=".75">
-      <rect x="140" y="58" width="5" height="7"/><rect x="152" y="80" width="5" height="7"/><rect x="290" y="95" width="5" height="7"/><rect x="380" y="70" width="5" height="7"/><rect x="392" y="100" width="5" height="7"/><rect x="560" y="75" width="5" height="7"/><rect x="575" y="105" width="5" height="7"/><rect x="760" y="110" width="5" height="7"/><rect x="885" y="60" width="5" height="7"/><rect x="895" y="90" width="5" height="7"/><rect x="1070" y="100" width="5" height="7"/><rect x="455" y="120" width="5" height="7"/>
-    </g>
-  </svg>
+  <svg class="skyline" id="sky" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </section>
 
 <section class="band bulletin" id="bulletin">
@@ -480,6 +478,109 @@ footer p{margin:4px 0}
   <p>A fan site for a home game. Not a real police department.</p>
 </footer>
 
+<script>
+{
+  const svg = document.getElementById('sky');
+  const W = 1600, H = 420, B = H - 44;
+  let seed = 20300105;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const r = (a, b) => a + rnd() * (b - a);
+  const f = n => n.toFixed(1);
+  const out = [];
+  out.push('<defs>' +
+    '<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f93c2" stop-opacity="0"/><stop offset="1" stop-color="#7f93c2" stop-opacity=".28"/></linearGradient>' +
+    '<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9955a" stop-opacity="0"/><stop offset="1" stop-color="#c9955a" stop-opacity=".32"/></linearGradient>' +
+    '<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c34"/><stop offset="1" stop-color="#040913"/></linearGradient>' +
+    '</defs>');
+  for (let i = 0; i < 80; i++) out.push(`<circle cx="${f(r(0,W))}" cy="${f(r(0,140))}" r="${r(.3,1).toFixed(2)}" fill="#dfe8ff" opacity="${r(.1,.5).toFixed(2)}"/>`);
+  out.push(`<rect x="0" y="${B-190}" width="${W}" height="190" fill="url(#glow)"/>`);
+
+  const lights = ['#f6d58e', '#ffe9b8', '#f0c168', '#fff3d6', '#d7e6ff'];
+  const reflect = [];
+  function windows(x, y, w, h, gx, gy, p, op, dim) {
+    let s = '';
+    const ww = gx * .5, wh = gy * .55;
+    for (let wy = y + gy * .8; wy < y + h - gy * .6; wy += gy) {
+      const rowP = rnd() < .8 ? p : p * .2;
+      for (let wx = x + gx * .5; wx < x + w - gx * .6; wx += gx) {
+        if (rnd() < rowP) {
+          const c = lights[(rnd() * lights.length) | 0];
+          s += `<rect x="${f(wx)}" y="${f(wy)}" width="${f(ww)}" height="${f(wh)}" fill="${c}" opacity="${(op * r(.5, 1)).toFixed(2)}"/>`;
+          if (dim && rnd() < .05) reflect.push([wx, c]);
+        } else if (dim && rnd() < .5) s += `<rect x="${f(wx)}" y="${f(wy)}" width="${f(ww)}" height="${f(wh)}" fill="#3a5078" opacity=".25"/>`;
+      }
+    }
+    return s;
+  }
+  function building(x, w, h, col, o) {
+    let s = '', cx = x + w / 2, tiers = [], tw = w, ty = B, remain = h;
+    const n = o.tiers || 1;
+    for (let i = 0; i < n; i++) {
+      const th = i === n - 1 ? remain : remain * r(.45, .68);
+      tiers.push([cx - tw / 2, ty - th, tw, th]);
+      ty -= th; remain -= th; tw *= r(.7, .84);
+    }
+    for (const [tx, tyy, tww, thh] of tiers) {
+      s += `<rect x="${f(tx)}" y="${f(tyy)}" width="${f(tww)}" height="${f(thh + .6)}" fill="${col}"/>`;
+      if (o.win) s += windows(tx, tyy, tww * .82, thh, o.gx, o.gy, o.p, o.op, o.dim);
+      s += `<rect x="${f(tx + tww * .8)}" y="${f(tyy)}" width="${f(tww * .2)}" height="${f(thh + .6)}" fill="#000" opacity=".28"/>`;
+      s += `<rect x="${f(tx)}" y="${f(tyy)}" width="${f(tww)}" height="1.2" fill="#9fb3dc" opacity=".12"/>`;
+    }
+    const [lx, ly, lw] = tiers[tiers.length - 1];
+    if (o.spire) s += `<path d="M${f(cx - lw * .2)} ${f(ly)} L${f(cx)} ${f(ly - o.spire)} L${f(cx + lw * .2)} ${f(ly)}Z" fill="${col}"/>`;
+    if (o.antenna) s += `<rect x="${f(cx - .7)}" y="${f(ly - o.antenna)}" width="1.4" height="${o.antenna}" fill="${col}"/><circle cx="${f(cx)}" cy="${f(ly - o.antenna)}" r="1.7" fill="#ff4d4d" opacity=".9"/>`;
+    if (o.tank) { const tx = lx + lw * r(.15, .6); s += `<rect x="${f(tx)}" y="${f(ly - 12)}" width="9" height="8" rx="1" fill="${col}"/><path d="M${f(tx - 1)} ${f(ly - 12)} l5.5 -4 l5.5 4z" fill="${col}"/><rect x="${f(tx + 1)}" y="${f(ly - 4)}" width="1" height="4" fill="${col}"/><rect x="${f(tx + 7)}" y="${f(ly - 4)}" width="1" height="4" fill="${col}"/>`; }
+    return s;
+  }
+  function layer(col, hmin, hmax, wmin, wmax, gap, opts, extra, x0 = -20, x1 = W + 20) {
+    let s = '', x = x0;
+    while (x < x1) {
+      const w = r(wmin, wmax), h = r(hmin, hmax) * (rnd() < .1 ? 1.45 : 1);
+      s += building(x, w, h, col, Object.assign({}, opts, extra(h)));
+      x += w + r(0, gap);
+    }
+    return s;
+  }
+  // far layer
+  out.push(layer('#1f3157', 90, 200, 14, 40, 3, { win: true, gx: 4, gy: 6, p: .16, op: .3 }, h => ({ tiers: h > 150 ? 2 : 1, antenna: rnd() < .15 ? r(10, 22) : 0 })));
+  out.push(`<rect x="0" y="${B-230}" width="${W}" height="230" fill="url(#haze)"/>`);
+  // landmark towers
+  const lm = { win: true, gx: 4.5, gy: 6, p: .32, op: .6 };
+  out.push(building(760, 48, 300, '#172848', Object.assign({ tiers: 5, spire: 44, antenna: 26 }, lm)));
+  out.push(building(1060, 36, 330, '#172848', Object.assign({ tiers: 1, antenna: 40 }, lm)));
+  out.push(building(560, 40, 250, '#172848', Object.assign({ tiers: 3, spire: 32 }, lm)));
+  out.push(building(1300, 54, 235, '#172848', Object.assign({ tiers: 2, antenna: 18 }, lm)));
+  out.push(building(920, 30, 210, '#172848', Object.assign({ tiers: 2, spire: 18 }, lm)));
+  // mid layer
+  out.push(layer('#121f3d', 80, 200, 20, 56, 2, { win: true, gx: 5, gy: 7, p: .26, op: .65 }, h => ({ tiers: h > 170 ? 3 : h > 115 ? 2 : 1, spire: rnd() < .07 ? r(12, 28) : 0, antenna: rnd() < .2 ? r(8, 20) : 0 })));
+  out.push(`<rect x="0" y="${B-130}" width="${W}" height="130" fill="url(#haze)" opacity=".75"/>`);
+  // near layer: older blocks with water towers, leaving room on the left for the bridge
+  out.push(layer('#0a1429', 38, 120, 26, 74, 1, { win: true, gx: 7, gy: 9, p: .36, op: .9, dim: true }, h => ({ tiers: h > 100 ? 2 : 1, tank: rnd() < .35 }), 500));
+  // suspension bridge on the left
+  const D = B - 16, col = '#0a1429';
+  let br = `<rect x="-10" y="${D}" width="520" height="5" fill="${col}"/><rect x="-10" y="${D+5}" width="520" height="${B-D-5}" fill="${col}" opacity=".6"/>`;
+  for (const tx of [120, 360]) {
+    br += `<path d="M${tx-15} ${B} V${D-96} h30 V${B} Z" fill="${col}"/>`;
+    br += `<path d="M${tx-10} ${D+2} V${D-58} a4.5 8 0 0 1 9 0 V${D+2}Z M${tx+1} ${D+2} V${D-58} a4.5 8 0 0 1 9 0 V${D+2}Z" fill="#1c2f55"/>`;
+    br += `<rect x="${tx-17}" y="${D-100}" width="34" height="5" fill="${col}"/>`;
+  }
+  const cable = `M-10 ${D-60} Q55 ${D-10} 120 ${D-92} Q240 ${D+4} 360 ${D-92} Q440 ${D-20} 510 ${D-6}`;
+  br += `<path d="${cable}" fill="none" stroke="#2a3f68" stroke-width="1.6"/>`;
+  for (let x = 130; x < 352; x += 9) {
+    const t = (x - 120) / 240, y = (1 - t) * (1 - t) * (D - 92) + 2 * (1 - t) * t * (D + 4) + t * t * (D - 92);
+    br += `<rect x="${x}" y="${f(y)}" width=".7" height="${f(D - y)}" fill="#2a3f68" opacity=".8"/>`;
+  }
+  for (let x = 0; x < 510; x += 14) br += `<circle cx="${x}" cy="${D-1.5}" r="1.3" fill="#f6d58e" opacity=".9"/>`;
+  out.push(br);
+  // water with reflections
+  out.push(`<rect x="0" y="${B}" width="${W}" height="${H-B}" fill="url(#water)"/>`);
+  let wr = '';
+  for (const [x, c] of reflect) for (let k = 0; k < 3; k++) wr += `<rect x="${f(x + r(-2, 2))}" y="${f(B + 3 + k * 9 + r(0, 4))}" width="${f(r(3, 9))}" height="1.3" fill="${c}" opacity="${r(.15, .4).toFixed(2)}"/>`;
+  for (let x = 0; x < 510; x += 14) wr += `<rect x="${x-3}" y="${f(B + r(4, 30))}" width="6" height="1.2" fill="#f6d58e" opacity=".3"/>`;
+  out.push(wr);
+  svg.innerHTML = out.join('');
+}
+</script>
 <script>
 {
   const el = document.getElementById('countdown');
