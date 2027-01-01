@@ -210,6 +210,14 @@ footer p{margin:4px 0}
   .redact{background:none!important;color:inherit!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.idcards{max-width:1100px;margin:28px auto 0;padding:0 20px}
+.idcards h2{margin:0 0 12px}
+.idrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.idrow figure{margin:0}
+.idrow img{width:100%;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.idrow figcaption{font-size:13px;opacity:.75;margin-top:6px;text-align:center}
+.idcards .idnote{font-size:14px;margin:12px 0 0}
+@media print{.idcards{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -388,6 +396,14 @@ footer p{margin:4px 0}
       </article>
 
     </div>
+    <section class="idcards" aria-labelledby="id-stax">
+      <h2 id="id-stax">MCPD ID Card</h2>
+      <div class="idrow">
+        <figure><img src="id-stax-front.jpg" alt="Front of Stax's Metro City Police Department ID card" loading="lazy"><figcaption>Front</figcaption></figure>
+        <figure><img src="id-stax-back.jpg" alt="Back of Stax's Metro City Police Department ID card" loading="lazy"><figcaption>Back</figcaption></figure>
+      </div>
+      <p class="idnote"><a href="MCPD_IDs_print_sheet.pdf">Print sheet for both ID cards (PDF, letter size)</a>. Print at 100% scale, cut out, glue front to back and laminate.</p>
+    </section>
     <article class="story">
       <h2>Backstory</h2>
       <p>Wren “Stax” Calhoun is 34 in November 2032: an orphan from Tennessee who spent ten years clearing dead people’s libraries, found his father the year magic woke, and now tends bar in the Five Points and reads magical marks by feel.</p>
