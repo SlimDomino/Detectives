@@ -35,17 +35,17 @@ nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10
 nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--gold2)}
 a:focus-visible,button:focus-visible,.redact:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 
-/* hero */
-.hero{position:relative;background:linear-gradient(#081428,#14305e 70%,#1b3a6e);overflow:hidden;padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;z-index:1;padding-bottom:clamp(90px,12vw,150px)}
-.hero p.motto{font:600 22px "Barlow Condensed",sans-serif;color:var(--gold2);margin:0 0 18px}
-.hero .badge{width:100%;max-width:520px;justify-self:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
-.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(110px,16vw,190px)}
-.next{display:inline-grid;grid-template-columns:auto auto;gap:4px 18px;background:rgba(8,20,40,.75);border:1px solid var(--gold);border-radius:8px;padding:14px 18px;margin-top:8px}
-.next b{grid-column:1/-1;color:var(--gold);font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.next span{font:700 26px "Barlow Condensed",sans-serif}
-.next small{color:var(--mute);align-self:end;padding-bottom:4px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .badge{max-width:340px;order:-1}}
+/* title band */
+.hero{position:relative;background:linear-gradient(#081428,#14305e 75%,#1b3a6e);overflow:hidden;padding-block:clamp(22px,3vw,40px) 0}
+.hero .wrap{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px);position:relative;z-index:1;padding-bottom:clamp(54px,7vw,90px)}
+.hero .badge{width:clamp(96px,16vw,200px);flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.hero h1{white-space:nowrap;font-size:clamp(22px,5.4vw,60px);margin:0}
+.hero p.motto{font:600 clamp(16px,2vw,22px) "Barlow Condensed",sans-serif;color:var(--gold2);margin:6px 0 0}
+.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(60px,9vw,110px)}
+.recap{grid-column:1/-1;border-top-color:var(--red);position:relative}
+.recap .big{margin:0 0 6px}
+#countdown{color:#6b604a;font-weight:600}
+@media(max-width:520px){.hero .wrap{flex-direction:column;align-items:flex-start}}
 
 /* personnel */
 .personnel{background:var(--navy)}
@@ -182,28 +182,22 @@ footer p{margin:4px 0}
   <div class="bar">
     <a class="brand" href="#top"><svg viewBox="0 0 600 300" aria-hidden="true"><use href="#badge"/></svg>Candy Gods PD</a>
     <nav class="scroll" aria-label="Sections">
+      <a href="#bulletin">Precinct bulletin</a>
       <a href="#personnel">Personnel files</a>
       <a href="#cases">Case files</a>
       <a href="#evidence">Evidence locker</a>
       <a href="#poi">Persons of interest</a>
-      <a href="#bulletin">Precinct bulletin</a>
     </nav>
   </div>
 </header>
 
 <section class="band hero" id="top">
   <div class="wrap">
+    <svg class="badge" viewBox="0 0 600 300" role="img" aria-label="Police badge: a gold star badge wrapped like a piece of candy"><use href="#badge"/></svg>
     <div>
-      <h1>Candy Gods Police Department</h1>
+      <h1>Metro City Police Department</h1>
       <p class="motto">To protect and serve the Verse</p>
-      <p class="lead" style="color:#d4dcec">Official records of the Detectives campaign: personnel files, case reports, evidence and the people the squad is watching, in Metro City, where magic is public and the gods have come back.</p>
-      <div class="next">
-        <b>First roll call</b>
-        <span>Tuesday, Jan 5, 2027</span>
-        <small id="countdown"></small>
-      </div>
     </div>
-    <svg class="badge" viewBox="0 0 600 300" role="img" aria-label="Candy Gods PD badge: a gold star badge wrapped like a piece of candy"><use href="#badge"/></svg>
   </div>
   <svg class="skyline" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#0b1a33" d="M0 190V120h40v-30h30v40h25V70h40v50h20V100h35v-60h12v-22h6v22h12v60h30v30h40V80h50v40h25V55h18V30h8v25h18v65h30v-40h45v50h30V60h40v-30h20v30h20v80h30V95h50v35h25V75h40v55h30V45h15V20h6v25h15v85h35v-45h45v45h30V90h40v40h40v60z"/>
@@ -212,6 +206,51 @@ footer p{margin:4px 0}
       <rect x="140" y="58" width="5" height="7"/><rect x="152" y="80" width="5" height="7"/><rect x="290" y="95" width="5" height="7"/><rect x="380" y="70" width="5" height="7"/><rect x="392" y="100" width="5" height="7"/><rect x="560" y="75" width="5" height="7"/><rect x="575" y="105" width="5" height="7"/><rect x="760" y="110" width="5" height="7"/><rect x="885" y="60" width="5" height="7"/><rect x="895" y="90" width="5" height="7"/><rect x="1070" y="100" width="5" height="7"/><rect x="455" y="120" width="5" height="7"/>
     </g>
   </svg>
+</section>
+
+<section class="band bulletin" id="bulletin">
+  <div class="wrap">
+    <h2>Precinct bulletin</h2>
+    <p class="lead">The latest recap, the duty roster, house rules and the GM's rulings.</p>
+    <div class="bcols">
+      <div class="card recap" id="recap">
+        <span class="stamp" style="color:#8a6a1e;border-color:#8a6a1e;top:16px;right:16px">Awaiting report</span>
+        <h3>Latest recap</h3>
+        <p class="big">Session 1</p>
+        <p>The recap of the first session goes here after Tuesday, Jan 5.</p>
+      </div>
+      <div class="card">
+        <h3>Next roll call</h3>
+        <p class="big">Tue, Jan 5</p>
+        <p>Session 1 · <span id="countdown"></span>. Time and place to be posted.</p>
+        <table class="roster">
+          <tr><td>GM</td><td>Jessie</td></tr>
+          <tr><td>Calhoun</td><td>Slim</td></tr>
+          <tr><td>Stabler</td><td>Joey</td></tr>
+          <tr><td>003</td><td>Courtney</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>The Verse, in brief</h3>
+        <ul>
+          <li>Metro City in the early 2030s.</li>
+          <li>About six years ago Earth passed through a cosmic stream of mana, which woke magic and the demihuman races.</li>
+          <li>Magic is public.</li>
+          <li>Gods have returned. The first ones were based on candy, and a god grows stronger as its followers increase.</li>
+          <li>Gnomes are bankers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>House rules and rulings</h3>
+        <ul>
+          <li>5e rules with Jessie's homebrew.</li>
+          <li>Bullets can't be deflected.</li>
+          <li>Civilian guns deal d4, d6 or d8 damage.</li>
+        </ul>
+        <p class="note" style="color:#6b604a">Draft list from Slim's notes, for Jessie to confirm. New rulings get posted here.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="band personnel" id="personnel">
@@ -435,44 +474,6 @@ footer p{margin:4px 0}
   </div>
 </section>
 
-<section class="band bulletin" id="bulletin">
-  <div class="wrap">
-    <h2>Precinct bulletin</h2>
-    <p class="lead">Duty roster, house rules and the GM's rulings.</p>
-    <div class="bcols">
-      <div class="card">
-        <h3>Next roll call</h3>
-        <p class="big">Tue, Jan 5</p>
-        <p>Session 1. Time and place to be posted.</p>
-        <table class="roster">
-          <tr><td>GM</td><td>Jessie</td></tr>
-          <tr><td>Calhoun</td><td>Slim</td></tr>
-          <tr><td>Stabler</td><td>Joey</td></tr>
-          <tr><td>003</td><td>Courtney</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <h3>The Verse, in brief</h3>
-        <ul>
-          <li>Metro City in the early 2030s.</li>
-          <li>About three years ago Earth passed through a cosmic stream of mana, which woke magic and the demihuman races.</li>
-          <li>Magic is public.</li>
-          <li>Gods have returned. The first ones were based on candy, and a god grows stronger as its followers increase.</li>
-          <li>Gnomes are bankers.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>House rules and rulings</h3>
-        <ul>
-          <li>5e rules with Jessie's homebrew.</li>
-          <li>Bullets can't be deflected.</li>
-          <li>Civilian guns deal d4, d6 or d8 damage.</li>
-        </ul>
-        <p class="note" style="color:#6b604a">Draft list from Slim's notes, for Jessie to confirm. New rulings get posted here.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer class="band" style="padding-block:28px">
   <p>Candy Gods Police Department · To protect and serve the Verse</p>
@@ -486,7 +487,7 @@ footer p{margin:4px 0}
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const days = Math.round((target - today) / 864e5);
-  el.textContent = days > 1 ? days + ' days out' : days === 1 ? 'Tomorrow' : days === 0 ? 'Tonight' : 'Under way';
+  el.textContent = days > 1 ? days + ' days out' : days === 1 ? 'tomorrow' : days === 0 ? 'tonight' : 'under way';
 }
 </script>
 </body>
