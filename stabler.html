@@ -218,6 +218,16 @@ footer p{margin:4px 0}
 .idrow figcaption{font-size:13px;opacity:.75;margin-top:6px;text-align:center}
 .idcards .idnote{font-size:14px;margin:12px 0 0}
 @media print{.idcards{break-inside:avoid}}
+.theme{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(0,0,0,.28);border:1px solid rgba(232,196,104,.45);border-radius:999px;padding:8px 18px 8px 8px;max-width:420px}
+.theme button{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f8e6a8,#c39a45 55%,#8a6420);box-shadow:0 2px 6px rgba(0,0,0,.45);display:grid;place-items:center}
+.theme button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.theme button svg{width:22px;height:22px;fill:#0e1f3d}
+.theme .tinfo{flex:1;min-width:0;color:#f3ead2}
+.theme .ttitle{font-weight:700;letter-spacing:.04em}
+.theme .tsub{font-size:13px;opacity:.75}
+.theme .tbar{height:4px;background:rgba(255,255,255,.18);border-radius:2px;margin-top:6px;overflow:hidden;cursor:pointer}
+.theme .tbar i{display:block;height:100%;width:0;background:#e8c468}
+@media print{.theme{display:none!important}}
 </style>
 </head>
 <body>
@@ -309,6 +319,18 @@ footer p{margin:4px 0}
   <div class="wrap">
     <a class="back" href="index.html#personnel">← All personnel files</a>
     <h1>Det. Elliot Stabler</h1>
+    <div class="theme" id="theme">
+      <button type="button" id="theme-btn" aria-label="Play Metro City Heat"><svg id="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div class="tinfo">
+        <div class="ttitle">Metro City Heat</div>
+        <div class="tsub">Stabler's theme · 70s funk rock</div>
+        <div class="tbar" id="theme-bar" aria-hidden="true"><i id="theme-fill"></i></div>
+      </div>
+      <audio id="theme-audio" preload="metadata">
+        <source src="metro-city-heat.m4a" type="audio/mp4">
+        <source src="metro-city-heat.mp3" type="audio/mpeg">
+      </audio>
+    </div>
   </div>
 </section>
 <section class="band personnel">
@@ -414,6 +436,26 @@ footer p{margin:4px 0}
 {
   document.getElementById('print-btn').addEventListener('click', () => { try { window.print(); } catch (e) {} });
 }
+</script>
+<script>
+(() => {
+  const a = document.getElementById('theme-audio'), b = document.getElementById('theme-btn'),
+        ico = document.getElementById('theme-ico'), bar = document.getElementById('theme-bar'), fill = document.getElementById('theme-fill');
+  if (!a || !b) return;
+  const PLAY = 'M7 4.5v15l13-7.5z', PAUSE = 'M6 4h4v16H6zM14 4h4v16h-4z';
+  const sync = () => {
+    const on = !a.paused;
+    ico.innerHTML = '<path d="' + (on ? PAUSE : PLAY) + '"/>';
+    b.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' Metro City Heat');
+  };
+  b.addEventListener('click', () => { if (a.paused) { a.play().catch(() => {}); } else { a.pause(); } });
+  a.addEventListener('play', sync); a.addEventListener('pause', sync);
+  a.addEventListener('ended', () => { a.currentTime = 0; sync(); });
+  a.addEventListener('timeupdate', () => { if (a.duration) fill.style.width = (a.currentTime / a.duration * 100) + '%'; });
+  bar.addEventListener('click', e => { if (!a.duration) return; const r = bar.getBoundingClientRect(); a.currentTime = (e.clientX - r.left) / r.width * a.duration; });
+  // Try to start on load; most browsers block this, and then the button is there.
+  try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+})();
 </script>
 </body>
 </html>
