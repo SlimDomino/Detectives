@@ -270,7 +270,6 @@ footer p{margin:4px 0}
     <nav class="scroll" aria-label="Sections">
       <a href="#bulletin">Precinct Bulletin</a>
       <a href="#personnel">Personnel Files</a>
-      <a href="#cases">Case Files</a>
       <a href="#evidence">Evidence Locker</a>
       <a href="#poi">Persons Of Interest</a>
       <a href="#city">Your City</a>
@@ -294,7 +293,7 @@ footer p{margin:4px 0}
 <section class="band bulletin" id="bulletin">
   <div class="wrap">
     <h2>Precinct Bulletin</h2>
-    <p class="lead">Breaking news, the duty roster, house rules and the GM's rulings.</p>
+    <p class="lead">The latest from the streets of Metro City.</p>
     <div class="bcols">
       <div class="news" id="recap">
         <div class="nbar"><b>Breaking News</b><span><i></i>Live · Metro Eye News</span></div>
@@ -305,36 +304,6 @@ footer p{margin:4px 0}
           <p style="margin:12px 0 0"><a class="nlink" href="news.html">Read more on Metro City Nights</a></p>
         </div>
         <div class="ticker" aria-hidden="true"><div>First roll call for the new squad set for Tuesday &nbsp;•&nbsp; Department declines to comment &nbsp;•&nbsp; Is your neighbor a detective? Five signs to watch for &nbsp;•&nbsp; Stay tuned to Metro Eye News &nbsp;•&nbsp; First roll call for the new squad set for Tuesday &nbsp;•&nbsp; Department declines to comment &nbsp;•&nbsp; Is your neighbor a detective? Five signs to watch for &nbsp;•&nbsp; Stay tuned to Metro Eye News &nbsp;•&nbsp;</div></div>
-      </div>
-      <div class="card">
-        <h3>Next Roll Call</h3>
-        <p class="big">Tue, Jan 5</p>
-        <p>Session 1 · <span id="countdown"></span>. Time and place to be posted.</p>
-        <table class="roster">
-          <tr><td>GM</td><td>Jessie</td></tr>
-          <tr><td>Calhoun</td><td>Slim</td></tr>
-          <tr><td>Stabler</td><td>Joey</td></tr>
-          <tr><td>003</td><td>Courtney</td></tr>
-        </table>
-      </div>
-      <div class="card">
-        <h3>The Verse, In Brief</h3>
-        <ul>
-          <li>Metro City in the early 2030s.</li>
-          <li>About six years ago Earth passed through a cosmic stream of mana, which woke magic and the demihuman races.</li>
-          <li>Magic is public.</li>
-          <li>Gods have returned. The first ones were based on candy, and a god grows stronger as its followers increase.</li>
-          <li>Gnomes are bankers.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>House Rules And Rulings</h3>
-        <ul>
-          <li>5e rules with Jessie's homebrew.</li>
-          <li>Bullets can't be deflected.</li>
-          <li>Civilian guns deal d4, d6 or d8 damage.</li>
-        </ul>
-        <p class="note" style="color:#6b604a">Draft list from Slim's notes, for Jessie to confirm. New rulings get posted here.</p>
       </div>
     </div>
   </div>
@@ -371,30 +340,6 @@ footer p{margin:4px 0}
   </div>
 </section>
 
-<section class="band cases" id="cases">
-  <div class="wrap">
-    <h2>Case Files</h2>
-    <p class="lead">Each session gets an incident report with a case number and a status stamp.</p>
-    <article class="report">
-      <span class="stamp" style="color:#8a6a1e;border-color:#8a6a1e">Awaiting report</span>
-      <h3>Incident Report · Case 0001</h3>
-      <dl class="rgrid">
-        <div><dt>Session</dt><dd>1</dd></div>
-        <div><dt>Date</dt><dd>Tue, Jan 5, 2027</dd></div>
-        <div><dt>Reporting detectives</dt><dd>Calhoun · Stabler · 003</dd></div>
-        <div><dt>Location</dt><dd>&nbsp;</dd></div>
-        <div><dt>Status</dt><dd>Not yet opened</dd></div>
-      </dl>
-      <div class="lines">Summary of events to be filed after the first session.</div>
-    </article>
-    <div class="statuskey">Stamps:
-      <span class="sk" style="color:#e66b73">Open</span>
-      <span class="sk" style="color:#7fd19b">Closed</span>
-      <span class="sk" style="color:#f1d48b">Cold</span>
-      <span class="sk" style="color:#a9b6cc">Awaiting report</span>
-    </div>
-  </div>
-</section>
 
 <section class="band evidence" id="evidence">
   <div class="wrap">
@@ -466,6 +411,21 @@ footer p{margin:4px 0}
         <p style="color:#d4dcec;margin:0 0 14px">Near the southern tip of Manhattan, built over the old Collect Pond.</p>
         <ol class="legend"><li class="home"><span>1</span>Stax and Cliff&#x27;s flat, over Pruett&#x27;s</li><li><span>2</span>Spanky&#x27;s, the dive where he tends bar</li><li><span>3</span>The Slug and Quoin, old Five Points corner</li><li><span>4</span>St. Brendan&#x27;s Church</li><li><span>5</span>Hollis Type Foundry, over the Collect</li><li><span>6</span>Kessler&#x27;s Loans, the Bowery</li><li><span>7</span>Tumblewick Savings and Trust</li><li><span>8</span>Pip&#x27;s newsstand, Canal subway</li><li><span>9</span>Brandt&#x27;s Electric Tattooing</li><li><span>10</span>The Galley lunch counter</li><li><span>11</span>Evening Ledger pressroom</li></ol>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band bulletin" id="verse">
+  <div class="wrap">
+    <h2>The Verse, In Brief</h2>
+    <div class="card" style="max-width:760px">
+      <ul>
+          <li>Metro City in the early 2030s.</li>
+          <li>About six years ago Earth passed through a cosmic stream of mana, which woke magic and the demihuman races.</li>
+          <li>Magic is public.</li>
+          <li>Gods have returned. The first ones were based on candy, and a god grows stronger as its followers increase.</li>
+          <li>Gnomes are bankers.</li>
+        </ul>
     </div>
   </div>
 </section>
@@ -577,16 +537,6 @@ footer p{margin:4px 0}
   for (let x = 0; x < 510; x += 14) wr += `<rect x="${x-3}" y="${f(B + r(4, 30))}" width="6" height="1.2" fill="#f6d58e" opacity=".3"/>`;
   out.push(wr);
   svg.innerHTML = out.join('');
-}
-</script>
-<script>
-{
-  const el = document.getElementById('countdown');
-  const target = new Date(2027, 0, 5);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((target - today) / 864e5);
-  el.textContent = days > 1 ? days + ' days out' : days === 1 ? 'tomorrow' : days === 0 ? 'tonight' : 'under way';
 }
 </script>
 </body>

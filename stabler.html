@@ -192,6 +192,24 @@ footer p{margin:4px 0}
 .story dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 22px;margin:10px 0 0}
 .story dl div{border-bottom:1px solid #cdbf98;padding:6px 0}
 .story dt{font-size:13px;color:#6b604a}.story dd{margin:0;font-weight:600}
+.printbar{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.printbtn{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--gold);color:#0b1a36;font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
+.printbtn:hover{background:var(--gold2)}
+.printbar small{color:var(--mute)}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff!important;color:#000}
+  header,footer,.printbar,.chartop a.back{display:none!important}
+  .chartop{background:none!important;padding:0 0 8px}
+  .chartop h1{color:#000}
+  .band{padding:0!important}
+  .dossier,.story{box-shadow:none!important;border:1px solid #999}
+  .stamp{display:none}
+  .dossier,.story,.marks figure,.surv{break-inside:avoid}
+  .story{margin-top:14px}
+  .redact{background:none!important;color:inherit!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -356,6 +374,10 @@ footer p{margin:4px 0}
       <h2>Backstory</h2>
       <p>Backstory to come from Joey.</p>
     </article>
+    <div class="printbar">
+      <button type="button" class="printbtn" id="print-btn">Print or save as PDF</button>
+      <small>Opens your browser's print window. Pick "Save as PDF" there to download a copy.</small>
+    </div>
   </div>
 </section>
 
@@ -364,5 +386,10 @@ footer p{margin:4px 0}
   <p>Metro City Police Department · To protect and serve the Verse</p>
   <p>A fan site for a home game. Not a real police department.</p>
 </footer>
+<script>
+{
+  document.getElementById('print-btn').addEventListener('click', () => { try { window.print(); } catch (e) {} });
+}
+</script>
 </body>
 </html>
