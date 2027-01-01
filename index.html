@@ -153,30 +153,53 @@ footer p{margin:4px 0}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset="1" stop-color="#b68a35"/></linearGradient>
-        <g id="badge">
-      <!-- crossed candy canes behind the badge -->
-      <defs><g id="cane">
-        <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#5a1418" stroke-width="30" stroke-linecap="round"/>
-        <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#fbf6ee" stroke-width="24" stroke-linecap="round"/>
-        <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#c8343f" stroke-width="24" stroke-dasharray="13 15"/>
-        <path d="M-6 128 V-96 A28 28 0 0 0 -62 -96" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
-      </g></defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".22" stop-color="#f8e6a8"/><stop offset=".42" stop-color="#c39a45"/><stop offset=".55" stop-color="#fff4cc"/><stop offset=".78" stop-color="#a8792b"/><stop offset="1" stop-color="#5e4212"/></linearGradient>
+    <linearGradient id="goldInv" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a6420"/><stop offset=".3" stop-color="#e9cf86"/><stop offset=".55" stop-color="#b68a38"/><stop offset=".8" stop-color="#f3dc98"/><stop offset="1" stop-color="#6d4d17"/></linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c274"/><stop offset=".5" stop-color="#caa250"/><stop offset="1" stop-color="#a9802f"/></linearGradient>
+    <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3566"/><stop offset="1" stop-color="#0a1830"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="caneShade" gradientUnits="userSpaceOnUse" x1="-12" y1="0" x2="12" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".4"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <pattern id="brush" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".07"/><rect y="2" width="4" height=".6" fill="#000" opacity=".06"/></pattern>
+    <g id="cane">
+      <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#4a1014" stroke-width="29" stroke-linecap="round"/>
+      <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#f7f1e6" stroke-width="24" stroke-linecap="round"/>
+      <path d="M0 128 V-96 A34 34 0 0 0 -68 -96 V-74" fill="none" stroke="#b72a35" stroke-width="24" stroke-dasharray="12 14"/>
+      <path d="M0 128 V-96" fill="none" stroke="url(#caneShade)" stroke-width="24"/>
+    </g>
+    <g id="badge">
       <use href="#cane" transform="translate(300 160) rotate(-38)"/>
       <use href="#cane" transform="translate(300 160) scale(-1 1) rotate(-38)"/>
-      <!-- star badge -->
       <g transform="translate(300 150)">
-        <polygon points="0,-140 31,-63 113,-81 69,-11 132,43 50,58 46,140 0,82 -46,140 -50,58 -132,43 -69,-11 -113,-81 -31,-63" fill="url(#g)" stroke="#6e5019" stroke-width="4" stroke-linejoin="round"/>
-        <circle r="80" fill="#0e1f3d" stroke="#6e5019" stroke-width="4"/>
-        <circle r="70" fill="none" stroke="#d9b25b" stroke-width="2"/>
-        <path id="arcTop" d="M-58 0 A58 58 0 0 1 58 0" fill="none"/>
-        <path id="arcBot" d="M-62 0 A62 62 0 0 0 62 0" fill="none"/>
-        <text font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="21" fill="#f1d48b" letter-spacing="1.5"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">METRO CITY</textPath></text>
-        <text font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="17" fill="#f1d48b" letter-spacing="1"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">POLICE DEPT.</textPath></text>
-        <!-- swirl candy in the centre -->
-        <circle r="30" fill="#f6efe0"/>
-        <path d="M0 0 C 10 -14 26 -4 22 10 C 18 26 -6 30 -18 18 C -32 2 -22 -24 0 -28 C 18 -30 30 -16 30 0" fill="none" stroke="#c8343f" stroke-width="8" stroke-linecap="round"/>
-        <circle r="30" fill="none" stroke="#6e5019" stroke-width="3"/>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" transform="translate(3 5)" fill="#000" opacity=".35"/>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" fill="url(#gold)" stroke="#4d360e" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" transform="scale(.9)" fill="url(#goldInv)"/>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" transform="scale(.84)" fill="url(#field)" stroke="#6b4c16" stroke-width="1.5"/>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" transform="scale(.84)" fill="url(#brush)"/>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" transform="scale(.8)" fill="none" stroke="#fff3c8" stroke-opacity=".5" stroke-width="1"/>
+        <!-- top banner -->
+        <path d="M-88 -84 Q0 -112 88 -84 L86 -60 Q0 -88 -86 -60 Z" fill="url(#enamel)" stroke="#6b4c16" stroke-width="2"/>
+        <path d="M-88 -84 Q0 -112 88 -84" fill="none" stroke="#f3dc98" stroke-width="1.2"/>
+        <path id="arcTop" d="M-80 -67 Q0 -95 80 -67" fill="none"/>
+        <text font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="19" fill="#f3dc98" letter-spacing="2"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">METRO CITY</textPath></text>
+        <!-- centre seal -->
+        <circle cy="10" r="52" fill="url(#goldInv)" stroke="#5e4212" stroke-width="1.5"/>
+        <circle cy="10" r="46" fill="none" stroke="#fff1c0" stroke-width="3" stroke-dasharray="2.2 2.6" opacity=".8"/>
+        <circle cy="10" r="41" fill="url(#enamel)" stroke="#5e4212" stroke-width="1.5"/>
+        <g transform="translate(0 10)" fill="#f3dc98">
+          <path d="M0 -36 l1.6 4 4.3 .2 -3.4 2.7 1.2 4.1 -3.7 -2.4 -3.7 2.4 1.2 -4.1 -3.4 -2.7 4.3 -.2z"/>
+          <path d="M-31 -14 l1.2 3 3.2 .1 -2.5 2 .9 3 -2.8 -1.8 -2.8 1.8 .9 -3 -2.5 -2 3.2 -.1z"/>
+          <path d="M31 -14 l1.2 3 3.2 .1 -2.5 2 .9 3 -2.8 -1.8 -2.8 1.8 .9 -3 -2.5 -2 3.2 -.1z"/>
+        </g>
+        <circle cy="14" r="22" fill="#efe6d2" stroke="#8a6420" stroke-width="2"/>
+        <path transform="translate(0 14) scale(.7)" d="M0 0 C 10 -14 26 -4 22 10 C 18 26 -6 30 -18 18 C -32 2 -22 -24 0 -28 C 18 -30 30 -16 30 0" fill="none" stroke="#a52a35" stroke-width="7" stroke-linecap="round"/>
+        <circle cy="14" r="22" fill="url(#shine)"/>
+        <!-- bottom banner -->
+        <path d="M-66 74 Q0 96 66 74 L58 98 Q0 118 -58 98 Z" fill="url(#enamel)" stroke="#6b4c16" stroke-width="2"/>
+        <path id="arcBot" d="M-56 89 Q0 110 56 89" fill="none"/>
+        <text font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="18" fill="#f3dc98" letter-spacing="3"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">POLICE</textPath></text>
+        <!-- rivets and shine -->
+        <g fill="url(#gold)" stroke="#4d360e" stroke-width=".8"><circle cx="70" cy="-124" r="3"/><circle cx="-70" cy="-124" r="3"/><circle cy="-124" r="3"/><circle cy="126" r="3"/></g>
+        <path d="M0 -132 C14 -118 34 -112 52 -118 L70 -132 C76 -114 88 -104 102 -100 C92 -70 94 -30 104 0 C108 50 70 100 0 138 C-70 100 -108 50 -104 0 C-94 -30 -92 -70 -102 -100 C-88 -104 -76 -114 -70 -132 L-52 -118 C-34 -112 -14 -118 0 -132 Z" fill="url(#shine)"/>
       </g>
     </g>
   </defs>
@@ -197,7 +220,7 @@ footer p{margin:4px 0}
 
 <section class="band hero" id="top">
   <div class="wrap">
-    <svg class="badge" viewBox="0 0 600 300" role="img" aria-label="Police badge: a gold star badge over two crossed candy canes"><use href="#badge"/></svg>
+    <svg class="badge" viewBox="0 0 600 300" role="img" aria-label="Police badge: a gold shield badge over two crossed candy canes"><use href="#badge"/></svg>
     <div>
       <h1>Metro City Police Department</h1>
       <p class="motto">To protect and serve the Verse</p>
