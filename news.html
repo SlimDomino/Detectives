@@ -91,6 +91,16 @@ nav.sec a:hover{color:var(--brass2)}
 
 footer{border-top:1px solid var(--brass);padding-block:22px;text-align:center;color:var(--mute);font-size:14px}
 footer p{margin:4px 0}
+.wdrk{margin:30px 0;position:relative;background:#050505;border:3px solid #c1121f;box-shadow:0 0 0 1px #000,0 10px 28px rgba(0,0,0,.6),inset 0 0 60px rgba(193,18,31,.25);padding:22px clamp(16px,3vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,30px);align-items:center;overflow:hidden;color:#eee}
+.wdrk::before{content:"Advertisement";position:absolute;top:6px;right:10px;font-size:12px;color:#8a8a8a;letter-spacing:.08em}
+.wdrk::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none}
+.wdrk svg{width:clamp(70px,11vw,110px);height:auto}
+.wdrk .calls{font:400 clamp(44px,8vw,84px)/.9 Impact,"Arial Black","Helvetica Neue",sans-serif;letter-spacing:.04em;color:#fff;text-shadow:3px 3px 0 #c1121f,0 0 18px rgba(193,18,31,.6);margin:0}
+.wdrk .nick{font:400 clamp(20px,3.2vw,30px) Impact,"Arial Black",sans-serif;letter-spacing:.28em;color:#c1121f;margin:2px 0 6px;text-transform:uppercase}
+.wdrk .tag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:#ddd;margin:0}
+.wdrk .jingle{margin:12px 0 0;padding:10px 14px;border-left:4px solid #c1121f;background:rgba(255,255,255,.04);font:italic 600 16px/1.45 Georgia,serif;color:#f1f1f1}
+.wdrk .jingle strong{font:400 18px Impact,"Arial Black",sans-serif;font-style:normal;letter-spacing:.1em;color:#fff}
+@media(max-width:560px){.wdrk{grid-template-columns:minmax(0,1fr)}.wdrk svg{display:none}}
 </style>
 </head>
 <body>
@@ -195,6 +205,21 @@ footer p{margin:4px 0}
     <div class="biz dark"><b>Corvin's Pawn &amp; Curio</b><i>We buy strange things</i><p>Cursed? Enchanted? Just weird? Bring it in. Cash paid today.</p></div>
     <div class="biz"><b>Sal's Spell-Safe Locks</b><i>24-hour service</i><p>Locks that open for you and nobody else, living or otherwise.</p></div>
   </section>
+
+  <aside class="wdrk" aria-label="Advertisement: WDRK The Dark">
+    <svg viewBox="0 0 100 120" aria-hidden="true">
+      <path d="M50 40 L32 114 M50 40 L68 114 M38 88 H62 M42 70 H58 M35 102 H65" stroke="#d9d9d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="36" r="6" fill="#c1121f"/>
+      <path d="M34 22 a22 22 0 0 0 0 28 M66 22 a22 22 0 0 1 0 28 M24 12 a36 36 0 0 0 0 48 M76 12 a36 36 0 0 1 0 48" stroke="#c1121f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M56 2 L44 24 H54 L46 44 L64 18 H54 L62 2 Z" fill="#fff"/>
+    </svg>
+    <div>
+      <p class="calls">WDRK</p>
+      <p class="nick">The Dark</p>
+      <p class="tag">Metro City's favorite rock radio</p>
+      <p class="jingle">Turn it up and kill the lights,<br>We own the Metro City nights.<br><strong>W! D! R! K!</strong><br><strong>WDRK... The Dark!</strong></p>
+    </div>
+  </aside>
 
   <div class="banner">
     <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#c9a35a" stroke-width="2"/><path d="M22 18h16l-3 10h-10zM30 28v16M22 44h16" fill="none" stroke="#e6c988" stroke-width="2.5" stroke-linejoin="round"/></svg>
