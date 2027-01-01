@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro City Nights</title>
+<meta name="claude:search" content="A fictional late-night city news site for a tabletop roleplaying game, styled like a noir tabloid. It carries sensational stories about a squad of detectives, everyday city news in a world of magic and demihumans, and fake ads for local businesses. Dark smoky jazz-club look with brass and deep red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{color-scheme:dark;--bg:#110e10;--panel:#1b1518;--line:#3a2c2e;--brass:#c9a35a;--brass2:#e6c988;--red:#a3283a;--cream:#efe4cf;--mute:#b3a58f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--cream);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;
+  background:
+    radial-gradient(60vw 40vw at 85% 8%,rgba(201,163,90,.10),transparent 70%),
+    radial-gradient(70vw 50vw at 10% 30%,rgba(140,120,150,.10),transparent 70%),
+    radial-gradient(80vw 50vw at 60% 75%,rgba(163,40,58,.10),transparent 70%),
+    var(--bg)}
+a{color:var(--brass2)}
+a:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0 0 .35em;color:var(--cream)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+.top{border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+
+.mast{text-align:center;padding-block:clamp(26px,4vw,48px) 18px;position:relative}
+.mast .kick{color:var(--brass);font:600 15px "Libre Franklin",sans-serif;margin:0}
+.mast h1{font-family:Limelight,"Playfair Display",serif;font-weight:400;font-size:clamp(44px,9vw,110px);color:var(--brass2);margin:6px 0 4px;text-shadow:0 0 28px rgba(201,163,90,.35)}
+.mast p.tag{font:italic 700 clamp(17px,2vw,21px) "Playfair Display",serif;color:var(--cream);margin:0}
+.rule{height:6px;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);opacity:.7;margin:18px 0 0}
+nav.sec{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+nav.sec a{color:var(--cream);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+nav.sec a:hover{color:var(--brass2)}
+
+.banner{margin:22px 0;border:1px solid var(--brass);background:linear-gradient(90deg,#2a1c1f,#1a1215);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:14px 20px;position:relative}
+.banner::before{content:"Advertisement";position:absolute;top:-10px;left:14px;background:var(--bg);padding:0 6px;font-size:13px;color:var(--mute)}
+.banner b{font:900 clamp(22px,3vw,32px) "Playfair Display",serif;color:var(--brass2)}
+.banner span{color:var(--cream)}
+.banner em{font-style:normal;border:1px solid var(--brass);color:var(--brass2);padding:8px 14px;font-weight:600;white-space:nowrap}
+.banner svg{width:58px;height:58px}
+@media(max-width:640px){.banner{grid-template-columns:minmax(0,1fr)}.banner svg{display:none}}
+
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.lead{background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.lead .art{height:clamp(180px,26vw,300px);position:relative;background:linear-gradient(#1f1a24,#0e0b0d)}
+.lead .art svg{position:absolute;inset:0;width:100%;height:100%}
+.lead .stamp{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font:700 14px "Libre Franklin",sans-serif;padding:5px 10px;letter-spacing:.04em}
+.lead .body{padding:20px 22px 22px}
+.lead h2{font-size:clamp(30px,4.2vw,48px);font-weight:900}
+.lead .dek{font:italic 700 19px/1.4 "Playfair Display",serif;color:var(--brass2);margin:0 0 14px}
+.byline{font-size:14px;color:var(--mute);margin:0 0 12px}
+.note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+
+.side h3{font-size:22px;border-bottom:1px solid var(--brass);padding-bottom:6px}
+.side ol{margin:0;padding-left:22px}
+.side li{margin:0 0 14px;font-family:"Playfair Display",serif;font-weight:700;font-size:18px;line-height:1.3}
+.side li small{display:block;font:400 14px "Libre Franklin",sans-serif;color:var(--mute);margin-top:3px}
+
+.ad{border:1px solid var(--line);background:#19130f;padding:16px;margin-top:22px;text-align:center;position:relative}
+.ad::before{content:"Advertisement";display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.ad b{display:block;font:900 26px "Playfair Display",serif;color:var(--brass2)}
+.ad p{margin:6px 0 0}
+
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:30px}
+.story{border-top:3px solid var(--brass);padding-top:12px}
+.story .kicker{color:var(--red);font-weight:600;font-size:14px;margin:0 0 4px;filter:brightness(1.5)}
+.story h3{font-size:24px}
+.story p{margin:0 0 8px;color:#e2d6c0}
+
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:34px 0}
+.biz{background:var(--cream);color:#231a14;padding:16px;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.biz::before{content:"Advertisement";display:block;font-size:13px;color:#6f5f4c;margin-bottom:6px}
+.biz b{display:block;font:900 24px/1.1 "Playfair Display",serif}
+.biz i{display:block;font:italic 700 16px "Playfair Display",serif;color:var(--red);margin:4px 0 6px}
+.biz p{margin:0;font-size:15px}
+.biz.dark{background:#241a1d;color:var(--cream);border:1px solid var(--brass)}
+.biz.dark::before{color:var(--mute)}
+.biz.dark i{color:var(--brass2)}
+
+.chum{border:1px solid var(--line);padding:16px;margin:0 0 34px}
+.chum h3{font-size:18px;color:var(--mute);font-family:"Libre Franklin",sans-serif;font-weight:600}
+.chum div{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.chum p{margin:0;font-weight:600}
+.chum small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+
+footer{border-top:1px solid var(--brass);padding-block:22px;text-align:center;color:var(--mute);font-size:14px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span>Metro Eye News · Late edition</span>
+  <a href="index.html">← Back to Metro City PD</a>
+</div></div>
+
+<header class="wrap mast">
+  <p class="kick">Metro Eye News presents</p>
+  <h1>Metro City Nights</h1>
+  <p class="tag">The city never sleeps, and neither do we.</p>
+  <div class="rule"></div>
+</header>
+
+<div class="wrap">
+  <nav class="sec" aria-label="Sections">
+    <a href="#squad">Squad watch</a>
+    <a href="#city">City</a>
+    <a href="#money">Money</a>
+    <a href="#faith">Faith</a>
+    <a href="#nightlife">Nightlife</a>
+  </nav>
+
+  <div class="banner">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#c9a35a" stroke-width="2"/><path d="M18 40h24M20 40V24h20v16M16 24l14-9 14 9z" fill="none" stroke="#e6c988" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div><b>Brassbottom &amp; Sons Savings</b><br><span>Your gold, counted twice. Gnome-run, family-owned, open until midnight.</span></div>
+    <em>Open an account</em>
+  </div>
+
+  <div class="grid" id="squad">
+    <article class="lead">
+      <div class="art">
+        <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="lamp" cx=".7" cy=".1" r=".8"><stop offset="0" stop-color="#e6c988" stop-opacity=".55"/><stop offset=".5" stop-color="#e6c988" stop-opacity=".08"/><stop offset="1" stop-color="#e6c988" stop-opacity="0"/></radialGradient>
+            <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9aec4" stop-opacity="0"/><stop offset="1" stop-color="#b9aec4" stop-opacity=".25"/></linearGradient>
+          </defs>
+          <rect width="800" height="300" fill="url(#lamp)"/>
+          <path d="M0 300V150h60v-40h50v60h40V90h70v80h50v-50h60v70h40V60h60v110h50v-40h70v60h40v-90h60v100h50v-30h50v190z" fill="#0b090b"/>
+          <rect x="556" y="30" width="6" height="270" fill="#0b090b"/><path d="M540 34h38l-8 14h-22z" fill="#0b090b"/>
+          <path d="M282 300v-92c0-10 8-18 18-16l10 2 4-18h22l4 18 10-2c10-2 18 6 18 16v92z" fill="#050405"/>
+          <path d="M300 188h62l-6-10h-50z" fill="#050405"/><rect x="312" y="160" width="38" height="20" rx="4" fill="#050405"/>
+          <path d="M420 300v-86c0-12 10-22 22-22h26c12 0 22 10 22 22v86z" fill="#050405"/><circle cx="455" cy="168" r="18" fill="#050405"/>
+          <path d="M440 158q15-22 32-2" fill="none" stroke="#050405" stroke-width="10"/>
+          <rect y="220" width="800" height="80" fill="url(#fog)"/>
+        </svg>
+        <span class="stamp">SPECIAL REPORT</span>
+      </div>
+      <div class="body">
+        <h2>Tattooed “librarian” and trench-coated cop spotted together. What is the department hiding?</h2>
+        <p class="dek">A new squad is about to hit the streets, and Metro Eye is asking the questions the precinct won't.</p>
+        <p class="byline">By the Metro Eye night desk</p>
+        <p>Neighbors in the Five Points say a man with ink from shoulder to elbow has been seen leaving the library long after closing. Now Metro Eye can reveal he keeps company with a grim-faced detective in mirrored sunglasses and a coat that hides who knows what.</p>
+        <p>Who are these people? Who is paying for them? And why won't the department say how many more there are? Sources close to the precinct refused to comment, which, frankly, says it all.</p>
+        <p class="note">Sample story until the first session. After each game, the squad's latest case runs here, spun the way Metro Eye would spin it.</p>
+      </div>
+    </article>
+
+    <aside class="side">
+      <h3>Most read tonight</h3>
+      <ol>
+        <li>Is your neighbor a detective? Five signs to watch for<small>Squad watch</small></li>
+        <li>Gnome bank raises rates again, borrowers fume<small>Money</small></li>
+        <li>Candy shrine pop-up draws crowds and cavities<small>Faith</small></li>
+        <li>Where to hear real jazz after midnight<small>Nightlife</small></li>
+      </ol>
+      <div class="ad">
+        <b>WardWell Home Protection</b>
+        <p>Tired of hexes? Our wards keep out the uninvited. Free estimate with every curse.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="stories" aria-label="More news">
+    <article class="story" id="city">
+      <p class="kicker">City</p>
+      <h3>Elf and dwarf neighbors take their noise feud to the block association</h3>
+      <p>One side calls it midnight harp practice. The other calls it a crime. The block association has promised a ruling "after the holidays, probably."</p>
+    </article>
+    <article class="story" id="money">
+      <p class="kicker">Money</p>
+      <h3>Gnome bank raises rates again, and borrowers are feeling it</h3>
+      <p>Tellers say the numbers are fair. Borrowers say the fine print is printed very, very small. Metro Eye brought a magnifying glass.</p>
+    </article>
+    <article class="story" id="faith">
+      <p class="kicker">Faith</p>
+      <h3>Candy shrine pop-up draws crowds downtown, and critics call it a sugar cult</h3>
+      <p>Lines wrapped around the block for free taffy and a blessing. Dentists in the area report a very good week.</p>
+    </article>
+    <article class="story" id="nightlife">
+      <p class="kicker">Nightlife</p>
+      <h3>Where to hear real jazz after midnight</h3>
+      <p>Our critic spent a week in smoky back rooms so you don't have to. The verdict: the saxophone is back, and it brought a trench coat.</p>
+    </article>
+  </section>
+
+  <section class="ads" aria-label="Local businesses">
+    <div class="biz dark"><b>The Velvet Cellar</b><i>Live jazz nightly</i><p>Two-drink minimum, no questions asked. Down the stairs, past the coat check.</p></div>
+    <div class="biz"><b>Half-Moon Diner</b><i>Open all night</i><p>Coffee that could wake the dead, and pie that keeps them here.</p></div>
+    <div class="biz dark"><b>Corvin's Pawn &amp; Curio</b><i>We buy strange things</i><p>Cursed? Enchanted? Just weird? Bring it in. Cash paid today.</p></div>
+    <div class="biz"><b>Sal's Spell-Safe Locks</b><i>24-hour service</i><p>Locks that open for you and nobody else, living or otherwise.</p></div>
+  </section>
+
+  <div class="banner">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#c9a35a" stroke-width="2"/><path d="M22 18h16l-3 10h-10zM30 28v16M22 44h16" fill="none" stroke="#e6c988" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div><b>The Gilded Goblet</b><br><span>Cocktails poured by a real alchemist. Ask about the drink that changes color with your mood.</span></div>
+    <em>Reserve a booth</em>
+  </div>
+
+  <section class="chum" aria-label="Sponsored">
+    <h3>Sponsored stories you might like</h3>
+    <div>
+      <p>Local dwarf discovers one weird trick to pay off gnome loans<small>SmartGold Tips</small></p>
+      <p>Wizards hate him: this man learned a spell from a cereal box<small>Arcane Deals</small></p>
+      <p>You won't believe what this candy god looks like now<small>CelebDivine</small></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Metro City Nights · A Metro Eye News production</p>
+    <p>A fictional news site from the Detectives campaign. Every business and story here is made up.</p>
+  </div>
+</footer>
+</body>
+</html>
