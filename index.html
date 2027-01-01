@@ -297,20 +297,73 @@ footer p{margin:4px 0}
         </div>
       </article>
 
-      <div class="pending">
-        <article class="dossier">
-          <span class="tab">File 002</span>
-          <span class="stamp" style="color:#8a6a1e;border-color:#8a6a1e">Pending</span>
-          <div class="mug"><div class="scale"></div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="72" r="38" fill="#121216"/><path d="M28 200c4-58 36-82 72-82s68 24 72 82z" fill="#121216"/></svg><div class="plate">002</div></div>
-          <h3>Joey's detective</h3>
-          <dl class="facts">
-            <div><dt>Player</dt><dd>Joey</dd></div>
-            <div><dt>Division</dt><dd><span class="bar-x" style="width:7em"></span></dd></div>
-            <div><dt>Badge no.</dt><dd><span class="bar-x" style="width:4em"></span></dd></div>
-            <div><dt>Abilities</dt><dd><span class="bar-x" style="width:9em"></span></dd></div>
-          </dl>
-          <p class="typed">File to be filled in. Name, photo, stats and gear go here.</p>
-        </article>
+      <article class="dossier" aria-labelledby="stabler-name">
+        <span class="tab">File 002</span>
+        <span class="stamp">Active</span>
+        <div class="dgrid">
+          <div>
+            <div class="mug">
+              <!-- Swap in a portrait: replace the scale, svg and note with <img src="stabler.jpg" alt="Elliot Stabler"> -->
+              <div class="scale"></div>
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="72" r="38" fill="#121216"/><path d="M28 200c4-58 36-82 72-82s68 24 72 82z" fill="#121216"/></svg>
+              <div class="plate">STABLER · 002</div>
+            </div>
+            <p class="note" style="color:#6b604a">Portrait slot. Send a picture and it goes here.</p>
+          </div>
+          <div>
+            <h3 id="stabler-name">Det. Elliot Stabler</h3>
+            <div class="vitals"><span>Inquisitor 8</span><span>Special Victims Unit</span><span>Veteran detective</span></div>
+            <dl class="facts">
+              <div><dt>Player</dt><dd>Joey</dd></div>
+              <div><dt>Species</dt><dd>Variant human</dd></div>
+              <div><dt>Alignment</dt><dd>Lawful neutral, good instincts</dd></div>
+              <div><dt>Badge</dt><dd>Gold detective shield</dd></div>
+              <div><dt>Signature feat</dt><dd>Sentinel</dd></div>
+            </dl>
+            <div class="stats" aria-label="Ability scores">
+              <div><b>STR</b><span>15</span><small>+2</small></div>
+              <div><b>DEX</b><span>10</span><small>+0</small></div>
+              <div><b>CON</b><span>14</span><small>+2</small></div>
+              <div><b>INT</b><span>20</span><small>+5</small></div>
+              <div><b>WIS</b><span>12</span><small>+1</small></div>
+              <div><b>CHA</b><span>8</span><small>&minus;1</small></div>
+            </div>
+            <dl class="facts">
+              <div><dt>Hit points</dt><dd>59</dd></div>
+              <div><dt>Armor class</dt><dd>20 (25 with Forewarned)</dd></div>
+              <div><dt>Initiative</dt><dd>+5</dd></div>
+              <div><dt>Passive Perception</dt><dd>22</dd></div>
+              <div><dt>Passive Investigation</dt><dd>26</dd></div>
+              <div><dt>Deduction points</dt><dd>5 (DC 16)</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="typed" style="margin:18px 0 0">“Nobody walks out of this room until I’m done talking.”</p>
+        <div class="marks" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+          <div>
+            <h4 style="margin-top:0">Known abilities</h4>
+            <ul>
+              <li><b>Canvassing the Scene:</b> a minute studying a scene or suspect gives advantage on Insight, Investigation and Perception against them.</li>
+              <li><b>Analytical Strike:</b> reads a target's tell for +5 to hit and damage and 3d6 extra.</li>
+              <li><b>The Takedown:</b> a pressure-point hit that can stun (DC 16 CON).</li>
+              <li><b>Forewarned:</b> raises his AC to 25 as a reaction to cover a partner.</li>
+              <li><b>Cold Logic and Lie Detector:</b> adds INT to initiative and senses, and his passive Insight flags spoken lies.</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin-top:0">Carries</h4>
+            <ul>
+              <li>Heavy nightstick (+1 warhammer)</li>
+              <li>Hand crossbow, handcuffs and zip ties</li>
+              <li>Concealed plate vest under a trench coat, and a riot shield</li>
+              <li>Flashlight and lockpicks</li>
+              <li>The Tri-Fold Ledger of Precinct 9, a magic notebook that shows only the case he opens it to</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="pending" style="grid-template-columns:minmax(0,520px)">
         <article class="dossier">
           <span class="tab">File 003</span>
           <span class="stamp" style="color:#8a6a1e;border-color:#8a6a1e">Pending</span>
@@ -339,7 +392,7 @@ footer p{margin:4px 0}
       <dl class="rgrid">
         <div><dt>Session</dt><dd>1</dd></div>
         <div><dt>Date</dt><dd>Tue, Jan 5, 2027</dd></div>
-        <div><dt>Reporting detectives</dt><dd>Calhoun · 002 · 003</dd></div>
+        <div><dt>Reporting detectives</dt><dd>Calhoun · Stabler · 003</dd></div>
         <div><dt>Location</dt><dd>&nbsp;</dd></div>
         <div><dt>Status</dt><dd>Not yet opened</dd></div>
       </dl>
@@ -363,7 +416,7 @@ footer p{margin:4px 0}
       <div class="bag"><div class="thumb"><div class="doc"><b>PDF</b></div></div><div class="tag">Item A-2 · Calhoun<br>Character sheet</div></div>
       <div class="bag"><div class="thumb"><div class="doc"><b>PDF</b></div></div><div class="tag">Item A-3 · Calhoun<br>Detective build write-up</div></div>
       <div class="bag"><div class="thumb"><div class="doc"><b>PDF</b></div></div><div class="tag">Item A-4 · Calhoun<br>Combat options guide</div></div>
-      <div class="bag"><div class="thumb"><div class="doc"></div></div><div class="tag">Item B-1 · 002<br>Empty, to be logged</div></div>
+      <div class="bag"><div class="thumb"><img src="stabler-sheet-thumb.jpg" alt="" loading="lazy"></div><div class="tag">Item B-1 · Stabler<br><a href="Stabler_character_sheet.pdf" style="color:#1f3a6b">Character sheet (PDF)</a></div></div>
       <div class="bag"><div class="thumb"><div class="doc"></div></div><div class="tag">Item C-1 · 003<br>Empty, to be logged</div></div>
     </div>
   </div>
@@ -394,7 +447,7 @@ footer p{margin:4px 0}
         <table class="roster">
           <tr><td>GM</td><td>Jessie</td></tr>
           <tr><td>Calhoun</td><td>Slim</td></tr>
-          <tr><td>002</td><td>Joey</td></tr>
+          <tr><td>Stabler</td><td>Joey</td></tr>
           <tr><td>003</td><td>Courtney</td></tr>
         </table>
       </div>
